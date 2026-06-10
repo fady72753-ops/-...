@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>معرض الأثاث</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f5f5;
+    direction:rtl;
+}
+
+/* NAVBAR */
+
+nav{
+    background:#111;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#c59d5f;
+}
+
+/* HERO */
+
+.hero{
+    height:90vh;
+    background:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200') center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:25px;
+}
+
+.hero button{
+    padding:15px 35px;
+    border:none;
+    background:#c59d5f;
+    color:white;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    background:#a37e45;
+}
+
+/* CATEGORIES */
+
+.categories{
+    padding:60px 20px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:40px;
+    color:#222;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.category{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.category:hover{
+    transform:translateY(-8px) scale(1.02);
+}
+
+.category img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.category h3{
+    padding:15px;
+    text-align:center;
+}
+
+/* FILTER BUTTON */
+
+.filter-buttons{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.filter-buttons button{
+    padding:12px 22px;
+    margin:5px;
+    border:none;
+    background:#111;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:16px;
+}
+
+.filter-buttons button:hover{
+    background:#c59d5f;
+}
+
+/* PRODUCTS */
+
+.products{
+    padding:60px 20px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.product{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.product:hover{
+    transform:translateY(-8px);
+}
+
+.product.hide{
+    display:none;
+}
+
+.product img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.product-info{
+    padding:20px;
+}
+
+.product-info h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#c59d5f;
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.whatsapp{
+    display:inline-block;
+    margin-top:10px;
+    background:#25D366;
+    color:white;
+    padding:10px 20px;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:50px;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:35px;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">معرض الأثاث</div>
+
+    <ul>
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#categories">الأقسام</a></li>
+        <li><a href="#products">المنتجات</a></li>
+        <li><a href="#footer">تواصل</a></li>
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>أفضل الأثاث العصري</h1>
+
+        <p>أحدث التصميمات بأفضل الأسعار</p>
+
+        <button onclick="document.getElementById('products').scrollIntoView()">
+            تصفح الآن
+        </button>
+
+    </div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories" id="categories">
+
+    <h2 class="section-title">الأقسام</h2>
+
+    <div class="category-grid">
+
+        <div class="category" onclick="filterProducts('كراسي')">
+
+            <img src="https://i.postimg.cc/4xq5R98d/file-000000000bd071f4b82f40ba09f986b3.png">
+
+            <h3>كراسي</h3>
+
+        </div>
+
+        <div class="category" onclick="filterProducts(' كنبه شازلونج')">
+
+            <img src="https://i.postimg.cc/GpTX4QBc/file-00000000e3d07243a78ceb5e7463d466.png">
+
+          <h3>كنبه شازلونج</h3>
+
+        </div>
+
+
+        </div>
+
+        <div class="category" onclick="filterProducts('بفات')">
+
+            <img src="https://i.postimg.cc/YSFxrCVh/file-00000000198c71f4b985234ba1753447.png">
+
+            <h3>بفات</h3>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+
+    <h2 class="section-title">المنتجات</h2>
+
+    <div class="filter-buttons">
+
+        <button onclick="filterProducts('all')">الكل</button>
+
+        <button onclick="filterProducts('كراسي')">الكراسي</button>
+
+        <button onclick="filterProducts('بفات')">بفات</button>
+
+        <button onclick="filterProducts('كنبه شازلونج')">كنبه شازلونج</button>
+
+
+    </div>
+
+    <div class="product-grid">
+
+        <!-- PRODUCT 1 -->
+
+        <div class="product" data-category="كراسي">
+
+            <img src="https://i.postimg.cc/rp49VwbC/file-000000009fe471f4a60aad1601311074.png">
+
+            <div class="product-info">
+
+                <h3>كراسي سفره</h3>
+
+                <div class="price">500 جنيه</div>
+
+                <p>
+                    كرسي طعام مخملي وردي من هاوكازلبر بأرجل معدنية سوداء.
+                </p>
+
+                <a class="whatsapp"
+                href="https://wa.me/201004719074"
+                target="_blank">
+
+                تواصل واتساب
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 2 -->
+
+        <div class="product" data-category="بفات">
+
+            <img src="https://i.postimg.cc/YSFxrCVh/file-00000000198c71f4b985234ba1753447.png">
+
+            <div class="product-info">
+
+                <h3>بف</h3>
+
+                <div class="price">500 جنيه</div>
+
+                <p>
+                    هذا مسند قدم مخملي دائري باللون الأخضر مع مساحة تخزين داخلية وقاعدة ذهبية..
+                </p>
+
+                <a class="whatsapp"
+                href="https://wa.me/201004719074"
+                target="_blank">
+
+                تواصل واتساب
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 3 -->
+
+        <div class="product" data-category="كنبه شازلونج">
+
+            <img src="https://i.postimg.cc/GpTX4QBc/file-00000000e3d07243a78ceb5e7463d466.png">
+
+            <div class="product-info">
+
+                <h3>كنبه شازلونج</h3>
+
+                <div class="price">2000 جنيه</div>
+
+                <p>
+               التصميم: شازلونج استرخاء بتنجيد كامل ومظهر مخملي راقي.اللون والخامة: يأتي بتنجيد ناعم بلون بيج أنيق.الاستخدام: مصمم بعناية ليناسب جلسات الاسترخاء الطويلة والراحة.
+                </p>
+
+                <a class="whatsapp"
+                href="https://wa.me/201004719074"
+                target="_blank">
+
+                تواصل واتساب
+
+                </a>
+
+            </div>
+
+        </div>
+
+        
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="footer">
+
+    <h3>📞 01004719074</h3>
+
+    <p>
+        جميع الحقوق محفوظة © 2026
+    </p>
+
+</footer>
+
+<script>
+
+function filterProducts(category){
+
+    let products = document.querySelectorAll('.product');
+
+    products.forEach(product => {
+
+        if(category === 'all'){
+
+            product.classList.remove('hide');
+
+        }else{
+
+            if(product.dataset.category === category){
+
+                product.classList.remove('hide');
+
+            }else{
+
+                product.classList.add('hide');
+
+            }
+
+        }
+
+    });
+
+    document.getElementById('products').scrollIntoView({
+        behavior:'smooth'
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>
